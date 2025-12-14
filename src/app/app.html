@@ -1,0 +1,118 @@
+<div class="app-container">
+  <!-- Navegación -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <h1 class="nav-title"> KON-TIKI</h1>
+      <div class="nav-links">
+        <a (click)="scrollToSection('intro')" [class.active]="currentSection === 'intro'">Introducción</a>
+        <a (click)="scrollToSection('timeline')" [class.active]="currentSection === 'timeline'">Timeline</a>
+        <a (click)="scrollToSection('legacy')" [class.active]="currentSection === 'legacy'">Legado</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sección 1: Introducción -->
+  <section id="intro" class="section intro-section">
+    <div class="section-content">
+      <div class="hero-text">
+        <h2 class="section-title fade-in">La Expedición Kon-Tiki</h2>
+        <p class="subtitle">Una travesía épica que desafió los límites del conocimiento humano</p>
+      </div>
+      
+      <div class="intro-grid">
+        <div class="intro-card">
+          <div class="card-icon"></div>
+          <h3>La Balsa</h3>
+          <p>Construida con troncos de balsa y materiales prehispánicos, navegó 8,000 km sin motor ni tecnología moderna.</p>
+        </div>
+        
+        <div class="intro-card">
+          <div class="card-icon"></div>
+          <h3>Thor Heyerdahl</h3>
+          <p>Explorador noruego que lideró esta audaz expedición para probar su teoría sobre las migraciones antiguas.</p>
+        </div>
+        
+        <div class="intro-card">
+          <div class="card-icon"></div>
+          <h3>La Ruta</h3>
+          <p>Desde Callao, Perú hasta la Polinesia Francesa, siguiendo las corrientes del Pacífico Sur.</p>
+        </div>
+        
+        <div class="intro-card">
+          <div class="card-icon"></div>
+          <h3>1947</h3>
+          <p>101 días en el mar, demostrando que las civilizaciones precolombinas pudieron llegar a la Polinesia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Timeline -->
+  <section id="timeline" class="section timeline-section">
+    <div class="section-content">
+      <h2 class="section-title">Timeline de la Travesía</h2>
+      <p class="section-subtitle">93 días que cambiaron la historia de la arqueología</p>
+      
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let event of timelineEvents; let i = index">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line" *ngIf="i < timelineEvents.length - 1"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">{{ event.date }}</div>
+            <h3 class="timeline-title">{{ event.event }}</h3>
+            <p class="timeline-description">{{ event.description }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">8,000</div>
+          <div class="stat-label">Kilómetros navegados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">101</div>
+          <div class="stat-label">Días en el mar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Tripulantes valientes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Legado -->
+  <section id="legacy" class="section legacy-section">
+    <div class="section-content">
+      <h2 class="section-title">El Objetivo y Legado</h2>
+      <p class="section-subtitle">Más que una aventura, una revolución científica</p>
+      
+      <div class="objective-box">
+        <h3> El Objetivo Principal</h3>
+        <p>Thor Heyerdahl buscaba demostrar que las poblaciones precolombinas de Sudamérica tenían la tecnología y capacidad para llegar a la Polinesia, desafiando la teoría predominante de que solo los asiáticos poblaron las islas del Pacífico.</p>
+      </div>
+      
+      <div class="legacy-grid">
+        <div class="legacy-card" *ngFor="let point of legacyPoints">
+          <h3>{{ point.title }}</h3>
+          <p>{{ point.text }}</p>
+        </div>
+      </div>
+      
+      <div class="quote-box">
+        <blockquote>
+          "Las fronteras existen solo en las mentes de los hombres. Los antiguos marinos no conocían límites."
+        </blockquote>
+        <cite>— Thor Heyerdahl</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Expedición Kon-Tiki • 1947 • Un viaje que desafió lo imposible</p>
+  </footer>
+</div>
